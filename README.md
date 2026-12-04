@@ -19,7 +19,7 @@ python3 scripts/run_demo.py            # -> results/demo.json, results/demo.md (
 python3 -m unittest tests/test_scenario.py
 # optional prose (keys are read from files, never printed):
 python3 scripts/llm_explain.py --provider deepseek                      # DeepSeek-V4.1-Flash, key file $DEEPSEEK_KEY_FILE
-python3 scripts/llm_explain.py --provider minimax --env-file minimax.env # MiniMax-M3.1-Flash, $MINIMAX_API_KEY_FILE
+python3 scripts/llm_explain.py --provider minimax --env-file minimax.env # MiniMax-M4, $MINIMAX_API_KEY_FILE
 ```
 
 `scripts/run.sh` runs the program inside `ghcr.io/cybrid-systems/dev:v1.0.9` (the build image; host glibc may be
@@ -242,7 +242,7 @@ python3 -m unittest tests/test_llm_search.py
 ```
 Providers (`scripts/llm_client.py`, OpenAI-compatible, keys read from files and never printed, logged or cached):
 * `glm`: `glm-5.3-flash` on the coding-plan endpoint `open.bigmodel.cn/api/coding/paas/v4`, key `~/.glm-key`.
-* `minimax`: `MiniMax-M3.1-Flash` (`SCM_MINIMAX_MODEL` overrides), key via `minimax.env`.
+* `minimax`: `MiniMax-M4` (`SCM_MINIMAX_MODEL` overrides), key via `minimax.env`.
 * `deepseek`.
 
 Settings: max_tokens 8000, doubled once if a reasoning model returns empty content; transient 429/5xx/timeout/TLS errors are
