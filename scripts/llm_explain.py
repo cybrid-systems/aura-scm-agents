@@ -7,7 +7,7 @@ writes prose. Providers (OpenAI-compatible /chat/completions, see llm_client.py)
                         (default ~/.glm-key)
   --provider deepseek : model DeepSeek-V4.1-Flash (id "deepseek-flash"), key file $DEEPSEEK_KEY_FILE
                         (default ~/.deepseek-key)
-  --provider minimax  : model MiniMax-M3.1-Flash, key file $MINIMAX_API_KEY_FILE, base URL $MINIMAX_BASE_URL
+  --provider minimax  : model MiniMax-M4, key file $MINIMAX_API_KEY_FILE, base URL $MINIMAX_BASE_URL
                         (both may be set in an env file passed with --env-file)
 Keys are read from files only and are never printed or written to results.
 """

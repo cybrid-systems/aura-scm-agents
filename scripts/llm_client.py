@@ -4,7 +4,7 @@ Providers:
   glm      : GLM-5.3 Flash ("glm-5.3-flash") on the Zhipu coding-plan endpoint
              https://open.bigmodel.cn/api/coding/paas/v4 (the standard paas/v4 endpoint is not used);
              key file $GLM_KEY_FILE (default ~/.glm-key)
-  minimax  : MiniMax-M3.1-Flash, key file $MINIMAX_API_KEY_FILE, base URL $MINIMAX_BASE_URL
+  minimax  : MiniMax-M4, key file $MINIMAX_API_KEY_FILE, base URL $MINIMAX_BASE_URL
              (both usually set in an env file, e.g. ~/.config/aura-build/minimax.env)
   deepseek : DeepSeek-V4.1-Flash ("deepseek-flash"), key file $DEEPSEEK_KEY_FILE (default ~/.deepseek-key)
 Keys are read from files only; they are never printed, logged or written to results.
@@ -17,7 +17,7 @@ from pathlib import Path
 PROVIDERS = {
     "glm": dict(base="https://open.bigmodel.cn/api/coding/paas/v4", model="glm-5.3-flash", key_env="GLM_KEY_FILE",
                 key_default="~/.glm-key", base_env="GLM_BASE_URL", model_env="GLM_MODEL"),
-    "minimax": dict(base="https://api.minimaxi.com/v1", model="MiniMax-M3.1-Flash", key_env="MINIMAX_API_KEY_FILE",
+    "minimax": dict(base="https://api.minimaxi.com/v1", model="MiniMax-M4", key_env="MINIMAX_API_KEY_FILE",
                     key_default="", base_env="MINIMAX_BASE_URL", model_env="SCM_MINIMAX_MODEL"),
     "deepseek": dict(base="https://api.deepseek.com", model="deepseek-flash", key_env="DEEPSEEK_KEY_FILE",
                      key_default="~/.deepseek-key", base_env="DEEPSEEK_BASE_URL", model_env="DEEPSEEK_MODEL"),

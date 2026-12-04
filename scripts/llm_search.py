@@ -180,10 +180,23 @@ def mock_text(pol, seed, k):
 SEMS, PER_PROVIDER = {}, 3   # at most 3 concurrent calls per provider
 
 
+# The cache key is the prompt only. results/llm-cache/<provider>/ holds replies of the model id below; any other
+# model id (a new default, or an *_MODEL override) gets its own sub-directory so old replies are never replayed
+# under a different model name.
+CACHE_MODEL = {"minimax": "MiniMax-M3.1-Flash", "glm": "glm-5.3-flash"}
+
+
+def cache_file(cache_dir, model, seed, pol, k, h):
+    d = Path(cache_dir) / model
+    if model in CACHE_MODEL and llm_client.model_of(model) != CACHE_MODEL[model]:
+        d = d / llm_client.model_of(model)
+    return d / f"s{seed}-{PFILE[pol]}-k{k}-{h}.json"
+
+
 def ask(model, pol, ctx, seed, k, cache_dir, max_tokens):
     msgs = messages(pol, ctx, seed, k)
     h = hashlib.sha256(json.dumps(msgs, sort_keys=True).encode()).hexdigest()[:16]
-    f = cache_dir / model / f"s{seed}-{PFILE[pol]}-k{k}-{h}.json"
+    f = cache_file(cache_dir, model, seed, pol, k, h)
     if f.exists():
         rec = json.loads(f.read_text())
         rec["cached"] = True
@@ -530,7 +543,7 @@ def main():
                     for p in POLS:
                         for k in range(1, args.k + 1):
                             h = hashlib.sha256(json.dumps(messages(p, ctx[p], sd, k), sort_keys=True).encode()).hexdigest()[:16]
-                            ok = (Path(args.cache) / m / f"s{sd}-{PFILE[p]}-k{k}-{h}.json").exists()
+                            ok = cache_file(args.cache, m, sd, p, k, h).exists()
                             hit += ok; miss += not ok
             print(f"cache hits {hit}, misses {miss}")
             return 0

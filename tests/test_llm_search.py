@@ -137,5 +137,28 @@ class TestEndToEndMock(unittest.TestCase):
         self.assertTrue(all(r["attempt"] is not None for r in calls))
 
 
+
+class TestCacheFile(unittest.TestCase):
+    """Cached replies of one model id are never replayed under another."""
+
+    def test_default_minimax_model_gets_its_own_dir(self):
+        pol = next(iter(L.PFILE))
+        f = L.cache_file("/c", "minimax", 7, pol, 1, "abc")
+        self.assertEqual(f.parent, Path("/c/minimax") / L.llm_client.model_of("minimax"))
+        self.assertNotEqual(L.llm_client.model_of("minimax"), L.CACHE_MODEL["minimax"])
+
+    def test_cached_model_and_mock_keep_the_flat_dir(self):
+        pol = next(iter(L.PFILE))
+        old = os.environ.get("SCM_MINIMAX_MODEL")
+        os.environ["SCM_MINIMAX_MODEL"] = L.CACHE_MODEL["minimax"]
+        try:
+            self.assertEqual(L.cache_file("/c", "minimax", 7, pol, 1, "abc").parent, Path("/c/minimax"))
+        finally:
+            if old is None:
+                os.environ.pop("SCM_MINIMAX_MODEL")
+            else:
+                os.environ["SCM_MINIMAX_MODEL"] = old
+        self.assertEqual(L.cache_file("/c", "mock", 7, pol, 1, "abc").parent, Path("/c/mock"))
+
 if __name__ == "__main__":
     unittest.main()
